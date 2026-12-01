@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 5 - Comparisons and Type Coercion</title>
+</head>
+<body>
+    <h1>Basic JavaScript Project 5: Comparisons and Type Coercion</h1>
+
+    <script>
+        // Project 5: Comparisons and Type Coercion
+        // document.write() writes text straight onto the page when it loads.
+        // "<br>" is an HTML line break so each result appears on its own line.
+
+        // ----- 1. typeof operator -----
+        // typeof tells you what data type a variable holds
+        var myAge = 30;
+        document.write("<h3>typeof</h3>");
+        document.write("The data type of myAge is: " + typeof myAge + "<br>");   // number
+
+        var myName = "Hashim";
+        document.write("The data type of myName is: " + typeof myName + "<br>"); // string
+
+        // ----- 2. Type coercion: combining a string and a number -----
+        // When you add a string and a number, JavaScript converts (coerces)
+        // the number into a string and joins them together instead of adding.
+        document.write("<h3>Type coercion</h3>");
+        document.write("\"10\" + 5 = " + ("10" + 5) + "<br>");                       // 105
+        document.write("The data type of \"10\" + 5 is: " + typeof ("10" + 5) + "<br>"); // string
+
+        // ----- 3. Comparison and logical operators -----
+        document.write("<h3>Comparison operators</h3>");
+
+        // == checks if two values are equal AFTER converting them to the same type
+        // The string "10" is converted to the number 10, so this is true
+        document.write("10 == \"10\" is " + (10 == "10") + "<br>");     // true
+
+        // === checks if two values are equal AND the same data type (no conversion)
+        // 10 is a number and "10" is a string, so this is false
+        document.write("10 === \"10\" is " + (10 === "10") + "<br>");   // false
+
+        // > checks if the left value is greater than the right value
+        document.write("8 > 3 is " + (8 > 3) + "<br>");                 // true
+
+        // < checks if the left value is less than the right value
+        document.write("8 < 3 is " + (8 < 3) + "<br>");                 // false
+
+        document.write("<h3>Logical operators</h3>");
+
+        // && (AND) is true only if BOTH sides are true
+        document.write("(5 > 2 && 10 > 4) is " + (5 > 2 && 10 > 4) + "<br>");  // true
+        document.write("(5 > 2 && 10 < 4) is " + (5 > 2 && 10 < 4) + "<br>");  // false
+
+        // || (OR) is true if AT LEAST ONE side is true
+        document.write("(5 > 2 || 10 < 4) is " + (5 > 2 || 10 < 4) + "<br>");  // true
+        document.write("(5 < 2 || 10 < 4) is " + (5 < 2 || 10 < 4) + "<br>");  // false
+
+        // ! (NOT) flips a value: true becomes false, false becomes true
+        document.write("!(5 > 2) is " + !(5 > 2) + "<br>");             // false
+        document.write("!(5 < 2) is " + !(5 < 2) + "<br>");             // true
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 7 - Scope, Time and Functions</title>
+</head>
+<body>
+    <h1>Project 7: Scope, Time and Functions</h1>
+
+    <!-- 1. Local and global variables -->
+    <h2>Local and Global Variables</h2>
+    <button onclick="Add_numbers_1()">Use global variable</button>
+    <button onclick="Add_numbers_2()">Use local variable</button>
+    <p id="Scope_result"></p>
+
+    <!-- 2. Function with an if statement -->
+    <h2>If Statement</h2>
+    <p>Click the button to check if you are old enough to vote.</p>
+    <input type="number" id="Age" placeholder="Enter your age">
+    <button onclick="Vote_function()">Check</button>
+    <p id="Vote_result"></p>
+
+    <!-- 3. Function with an intentional error -->
+    <h2>Debugging with console.log()</h2>
+    <p>Open Chrome Dev Tools (F12, then the Console tab) and click the button to see the error.</p>
+    <button onclick="Error_function()">Run broken function</button>
+
+    <!-- 4. Time_function() -->
+    <h2>Time of Day</h2>
+    <button onclick="Time_function()">What time of day is it?</button>
+    <p id="Time_of_day"></p>
+
+    <script>
+        // ---------------------------------------------------------------
+        // 1. GLOBAL AND LOCAL VARIABLES
+        // ---------------------------------------------------------------
+
+        // This is a GLOBAL variable. It is declared outside of any function,
+        // so every function on this page can use it.
+        var X = 10;
+
+        // This function uses the global variable X.
+        function Add_numbers_1() {
+            document.getElementById("Scope_result").innerHTML = "Global X + 5 = " + (X + 5);
+        }
+
+        // This function creates its own LOCAL variable Y.
+        // Y only exists inside this function and cannot be used anywhere else.
+        function Add_numbers_2() {
+            var Y = 20;
+            document.getElementById("Scope_result").innerHTML = "Global X + local Y = " + (X + Y);
+        }
+
+        // ---------------------------------------------------------------
+        // 2. FUNCTION WITH AN IF STATEMENT
+        // ---------------------------------------------------------------
+
+        // This function reads the age the user typed in and uses an
+        // if / else statement to decide what message to show.
+        function Vote_function() {
+            var Age = document.getElementById("Age").value; // local variable
+            var Message;
+            if (Age >= 18) {
+                Message = "You are old enough to vote!";
+            } else {
+                Message = "You are not old enough to vote yet.";
+            }
+            document.getElementById("Vote_result").innerHTML = Message;
+        }
+
+        // ---------------------------------------------------------------
+        // 3. FUNCTION WITH AN INTENTIONAL ERROR
+        // ---------------------------------------------------------------
+
+        // Z is a LOCAL variable inside Make_z(), so it only exists there.
+        function Make_z() {
+            var Z = 30;
+        }
+
+        // This function has an error on purpose: it tries to use Z,
+        // but Z is local to Make_z() and does not exist here.
+        // console.log() prints values to the Chrome Dev Tools console
+        // so we can see where the code breaks.
+        function Error_function() {
+            Make_z();
+            console.log("Value of global X: " + X);   // works: X is global
+            console.log("Value of local Z: " + Z);    // ERROR: Z is not defined here
+            // The console shows "ReferenceError: Z is not defined".
+            // Fix: declare Z outside the function (make it global),
+            // or move this console.log inside Make_z().
+        }
+
+        // ---------------------------------------------------------------
+        // 4. TIME_FUNCTION()
+        // ---------------------------------------------------------------
+
+        // This function gets the current hour (0 to 23) from the computer's
+        // clock and uses if / else if / else to pick a greeting.
+        function Time_function() {
+            var Time = new Date().getHours(); // current hour
+            var Reply;
+            if (Time >= 0 && Time < 12) {
+                Reply = "It is morning time!";
+            } else if (Time >= 12 && Time < 18) {
+                Reply = "It is the afternoon.";
+            } else {
+                Reply = "It is evening time.";
+            }
+            // Show the greeting in the paragraph with id "Time_of_day"
+            document.getElementById("Time_of_day").innerHTML = Reply;
+        }
+    </script>
+</body>
+</html>

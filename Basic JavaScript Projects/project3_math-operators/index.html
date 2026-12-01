@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 3 - Math Operators</title>
+</head>
+<body>
+    <h1>Basic JavaScript Project 3: Math Operators</h1>
+
+    <!-- Each button has an onclick event handler that calls one JavaScript function.
+         The result of each function is shown in the paragraph under its button. -->
+
+    <h3>Addition (+)</h3>
+    <button onclick="addition()">Add 6 + 4</button>
+    <p id="addResult"></p>
+
+    <h3>Subtraction (-)</h3>
+    <button onclick="subtraction()">Subtract 10 - 3</button>
+    <p id="subtractResult"></p>
+
+    <h3>Multiplication (*)</h3>
+    <button onclick="multiplication()">Multiply 7 * 5</button>
+    <p id="multiplyResult"></p>
+
+    <h3>Division (/)</h3>
+    <button onclick="division()">Divide 20 / 4</button>
+    <p id="divideResult"></p>
+
+    <h3>Modulus (%)</h3>
+    <button onclick="modulus()">Remainder of 17 % 5</button>
+    <p id="modulusResult"></p>
+
+    <h3>Increment (++)</h3>
+    <button onclick="increment()">Increase the counter by 1</button>
+    <p id="incrementResult"></p>
+
+    <h3>Decrement (--)</h3>
+    <button onclick="decrement()">Decrease the counter by 1</button>
+    <p id="decrementResult"></p>
+
+    <h3>Math.random()</h3>
+    <button onclick="randomNumber()">Roll a number from 1 to 10</button>
+    <p id="randomResult"></p>
+
+    <script>
+        // Project 3: Math Operators
+        // Each function below is called by a button's onclick event handler in the HTML above.
+
+        // Addition: the + operator adds two numbers together
+        function addition() {
+            var result = 6 + 4;
+            document.getElementById("addResult").innerHTML = "6 + 4 = " + result;
+        }
+
+        // Subtraction: the - operator takes the second number away from the first
+        function subtraction() {
+            var result = 10 - 3;
+            document.getElementById("subtractResult").innerHTML = "10 - 3 = " + result;
+        }
+
+        // Multiplication: the * operator multiplies two numbers
+        function multiplication() {
+            var result = 7 * 5;
+            document.getElementById("multiplyResult").innerHTML = "7 * 5 = " + result;
+        }
+
+        // Division: the / operator divides the first number by the second (extra, not required)
+        function division() {
+            var result = 20 / 4;
+            document.getElementById("divideResult").innerHTML = "20 / 4 = " + result;
+        }
+
+        // Modulus: the % operator gives the remainder left over after dividing
+        // 17 divided by 5 is 3 with 2 left over, so 17 % 5 equals 2
+        function modulus() {
+            var result = 17 % 5;
+            document.getElementById("modulusResult").innerHTML = "17 % 5 = " + result;
+        }
+
+        // This counter variable is declared outside the functions so its value
+        // is remembered between button clicks. Both ++ and -- change it.
+        var counter = 5;
+
+        // Increment: the ++ operator adds 1 to a variable's current value
+        function increment() {
+            counter++;
+            document.getElementById("incrementResult").innerHTML = "The counter is now " + counter;
+        }
+
+        // Decrement: the -- operator subtracts 1 from a variable's current value
+        function decrement() {
+            counter--;
+            document.getElementById("decrementResult").innerHTML = "The counter is now " + counter;
+        }
+
+        // Math.random() returns a random decimal between 0 (included) and 1 (not included).
+        // Multiplying by 10 gives a decimal from 0 up to 9.99...
+        // Math.floor() rounds it down to a whole number (0 to 9),
+        // and adding 1 shifts the range to 1 through 10.
+        function randomNumber() {
+            var result = Math.floor(Math.random() * 10) + 1;
+            document.getElementById("randomResult").innerHTML = "Your random number is " + result;
+        }
+    </script>
+</body>
+</html>

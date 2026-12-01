@@ -1,0 +1,117 @@
+/* General page styling */
+body {
+    font-family: Verdana, sans-serif;
+    margin: 20px;
+}
+
+/* Countdown section */
+.countdown {
+    margin-bottom: 40px;
+}
+
+#timer {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* Slideshow box */
+.slideshow-container {
+    max-width: 700px;
+    position: relative;
+}
+
+/* Hide every slide by default; JavaScript shows one at a time */
+.mySlides {
+    display: none;
+    height: 300px;
+    color: white;
+    position: relative;
+}
+
+/* A different background color for each slide */
+.slide-1 { background-color: #2c7be5; }
+.slide-2 { background-color: #00a87e; }
+.slide-3 { background-color: #e5533c; }
+
+/* Main text in the middle of each slide */
+.slide-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 28px;
+    text-align: center;
+    padding: 0 60px;
+}
+
+/* Slide number in the top-left corner */
+.numbertext {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 14px;
+}
+
+/* Caption at the bottom of each slide */
+.caption {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Previous and next arrows */
+.prev,
+.next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    user-select: none;
+}
+
+.next {
+    right: 0;
+}
+
+.prev:hover,
+.next:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Dots under the slideshow */
+.dots {
+    max-width: 700px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.active,
+.dot:hover {
+    background-color: #717171;
+}
+
+/* Fade animation when a slide appears */
+.fade {
+    animation: fade 1s;
+}
+
+@keyframes fade {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}

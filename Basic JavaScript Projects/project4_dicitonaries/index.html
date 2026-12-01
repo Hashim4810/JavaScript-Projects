@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 4 - Dictionaries</title>
+</head>
+<body>
+    <h1>Basic JavaScript Project 4: Dictionaries</h1>
+
+    <!-- This button calls showValue(), which displays a key-value pair -->
+    <button onclick="showValue()">Show the dog's breed</button>
+    <p id="dictionaryOutput"></p>
+
+    <!-- This button calls deleteThenShow(), which deletes the key before displaying it -->
+    <button onclick="deleteThenShow()">Delete the breed, then try to show it</button>
+    <p id="deleteOutput"></p>
+
+    <script>
+        // Project 4: Dictionaries
+        // A dictionary in JavaScript is an object made of key-value pairs.
+        // Each key (on the left of the colon) is linked to a value (on the right).
+
+        // Function 1: create a dictionary and output one key-value pair into an HTML element
+        function showValue() {
+            // Create the dictionary with four key-value pairs
+            var Dog = {
+                Name: "Max",
+                Breed: "Golden Retriever",
+                Age: 4,
+                Color: "Gold"
+            };
+
+            // Look up the value stored under the "Breed" key and display the
+            // key and its value inside the paragraph with id "dictionaryOutput"
+            document.getElementById("dictionaryOutput").innerHTML = "Breed: " + Dog.Breed;
+        }
+
+        // Function 2: delete a key before its value is displayed
+        function deleteThenShow() {
+            // Create the same dictionary again
+            var Dog = {
+                Name: "Max",
+                Breed: "Golden Retriever",
+                Age: 4,
+                Color: "Gold"
+            };
+
+            // The delete statement removes the "Breed" key and its value from the dictionary
+            delete Dog.Breed;
+
+            // Try to display the value. Because the key was deleted first,
+            // JavaScript can't find it, so the page shows "undefined"
+            document.getElementById("deleteOutput").innerHTML = "Breed: " + Dog.Breed;
+        }
+    </script>
+</body>
+</html>
